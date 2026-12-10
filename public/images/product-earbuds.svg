@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg-earbuds" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFECE6"/>
+      <stop offset="100%" stop-color="#E2DDD3"/>
+    </linearGradient>
+    <linearGradient id="case-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3F3F46"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-earbuds)"/>
+  <ellipse cx="400" cy="445" rx="185" ry="26" fill="rgba(24,24,27,0.12)"/>
+  <rect x="275" y="185" width="250" height="240" rx="56" fill="url(#case-grad)"/>
+  <rect x="275" y="268" width="250" height="3" fill="#52525B"/>
+  <rect x="366" y="255" width="68" height="10" rx="5" fill="#71717A"/>
+  <circle cx="400" cy="306" r="4" fill="#0F766E"/>
+  <g transform="translate(215, 290) rotate(-14)">
+    <rect x="-24" y="0" width="48" height="104" rx="22" fill="#27272A"/>
+    <circle cx="0" cy="-8" r="34" fill="#18181B"/>
+    <circle cx="-12" cy="-12" r="15" fill="#3F3F46"/>
+  </g>
+  <g transform="translate(585, 290) rotate(14)">
+    <rect x="-24" y="0" width="48" height="104" rx="22" fill="#27272A"/>
+    <circle cx="0" cy="-8" r="34" fill="#18181B"/>
+    <circle cx="12" cy="-12" r="15" fill="#3F3F46"/>
+  </g>
+</svg>

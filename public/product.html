@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details — Velora Store</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">Velora</a>
+        <div class="nav-center">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="index.html#catalog" class="nav-link">Catalog</a>
+            <a href="orders.html" class="nav-link">Orders</a>
+          </nav>
+          <form id="nav-search-form" class="nav-search" role="search">
+            <label for="nav-search-input" class="sr-only">Search products</label>
+            <input id="nav-search-input" type="search" placeholder="Search products..." />
+            <button type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <div class="nav-actions">
+          <div class="auth-nav auth-nav-slot desktop-only"></div>
+          <a href="cart.html" class="cart-link">
+            <span>Cart</span>
+            <span class="cart-count-value">0</span>
+          </a>
+          <button id="mobile-menu-btn" class="mobile-toggle" type="button" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main class="page-section">
+      <div class="container">
+        <div id="product-loading" class="panel" style="text-align:center;padding:3rem;">
+          Loading product details...
+        </div>
+
+        <div id="product-error" class="empty-state hidden">
+          <h3>Product not found</h3>
+          <p>The product you are looking for does not exist or may have been removed.</p>
+          <a href="index.html" class="btn btn-dark">Back to Store</a>
+        </div>
+
+        <div id="product-detail" class="hidden">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span id="pd-breadcrumb-name">Product</span>
+          </nav>
+
+          <div class="product-detail-grid">
+            <div class="detail-gallery">
+              <img id="pd-image" src="" alt="" referrerPolicy="no-referrer" data-fallback="true" />
+            </div>
+
+            <div class="detail-info">
+              <div id="pd-category" class="detail-meta-kicker">Category</div>
+              <h1 id="pd-title">Product Title</h1>
+              <div class="detail-price-row">
+                <div id="pd-price" class="detail-price">$0.00</div>
+                <span id="pd-stock-text" class="detail-availability">In stock</span>
+              </div>
+              <p id="pd-description" class="detail-desc"></p>
+
+              <div class="detail-actions">
+                <div class="qty-stepper">
+                  <button id="qty-minus" type="button" aria-label="Decrease quantity">-</button>
+                  <input id="qty-input" type="number" value="1" min="1" aria-label="Quantity" />
+                  <button id="qty-plus" type="button" aria-label="Increase quantity">+</button>
+                </div>
+                <button id="add-to-cart-btn" type="button" class="btn btn-primary btn-lg">
+                  Add to Cart
+                </button>
+                <button id="buy-now-btn" type="button" class="btn btn-dark btn-lg">
+                  Buy Now
+                </button>
+              </div>
+
+              <div class="detail-perks">
+                <div>Free standard delivery on orders over $100</div>
+                <div>Cash on Delivery demo checkout available</div>
+                <div>30-day quality assurance guarantee</div>
+              </div>
+            </div>
+          </div>
+
+          <section id="related-section" class="hidden">
+            <div class="section-header">
+              <h2>Related Products</h2>
+            </div>
+            <div id="related-grid" class="product-grid"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:none;padding-top:0;">
+          <span>&copy; 2026 Velora Store</span>
+          <a href="index.html">Continue Shopping</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/product.js"></script>
+  </body>
+</html>

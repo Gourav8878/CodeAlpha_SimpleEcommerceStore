@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart — Velora Store</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">Velora</a>
+        <div class="nav-center">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="index.html#catalog" class="nav-link">Catalog</a>
+            <a href="orders.html" class="nav-link">Orders</a>
+          </nav>
+          <form id="nav-search-form" class="nav-search" role="search">
+            <label for="nav-search-input" class="sr-only">Search products</label>
+            <input id="nav-search-input" type="search" placeholder="Search products..." />
+            <button type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <div class="nav-actions">
+          <div class="auth-nav auth-nav-slot desktop-only"></div>
+          <a href="cart.html" class="cart-link">
+            <span>Cart</span>
+            <span class="cart-count-value">0</span>
+          </a>
+          <button id="mobile-menu-btn" class="mobile-toggle" type="button" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1>Your Shopping Cart</h1>
+            <p class="section-subtitle">Review item quantities before proceeding to checkout.</p>
+          </div>
+        </div>
+
+        <div id="cart-loading" class="panel" style="text-align:center;padding:3rem;">
+          Syncing your cart...
+        </div>
+
+        <div id="cart-empty" class="empty-state hidden">
+          <h3>Your cart is currently empty</h3>
+          <p>Looks like you haven't added any items yet. Explore our latest essentials.</p>
+          <a href="index.html" class="btn btn-primary">Browse Products</a>
+        </div>
+
+        <div id="cart-layout" class="two-col-layout hidden">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+              <h2 style="margin:0;font-size:1.15rem;">Cart Items</h2>
+              <button id="clear-cart-btn" type="button" class="btn btn-danger-ghost btn-sm">
+                Clear Cart
+              </button>
+            </div>
+            <div id="cart-items-list"></div>
+          </div>
+
+          <aside class="panel" style="position:sticky;top:90px;">
+            <h2 style="margin:0 0 1rem;font-size:1.15rem;">Order Summary</h2>
+            <div id="free-shipping-banner" class="shipping-note"></div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="summary-shipping">$0.00</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total</span>
+              <span id="summary-total">$0.00</span>
+            </div>
+            <a id="checkout-btn" href="checkout.html" class="btn btn-primary btn-lg btn-block" style="margin-top:1rem;">
+              Proceed to Checkout
+            </a>
+            <a href="index.html" class="btn btn-outline btn-block" style="margin-top:0.65rem;">
+              Continue Shopping
+            </a>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:none;padding-top:0;">
+          <span>&copy; 2026 Velora Store</span>
+          <span>Free shipping on orders $100+</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cartPage.js"></script>
+  </body>
+</html>

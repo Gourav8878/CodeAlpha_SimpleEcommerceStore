@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velora Store — Modern Everyday Essentials</title>
+    <meta
+      name="description"
+      content="Full-stack e-commerce website built with HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, and SQLite."
+    />
+    <meta property="og:title" content="Velora Store" />
+    <meta
+      property="og:description"
+      content="Full-stack e-commerce website built with HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, and SQLite."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="announcement-bar">
+      Complimentary standard shipping on orders over $100 · Cash on Delivery demo checkout available
+    </div>
+
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">Velora</a>
+
+        <div class="nav-center">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#catalog" class="nav-link">Catalog</a>
+            <a href="orders.html" class="nav-link">Orders</a>
+          </nav>
+
+          <form id="nav-search-form" class="nav-search" role="search">
+            <label for="nav-search-input" class="sr-only">Search products</label>
+            <input
+              id="nav-search-input"
+              type="search"
+              placeholder="Search watches, audio, carry..."
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="nav-actions">
+          <div class="auth-nav auth-nav-slot desktop-only"></div>
+          <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            <span>Cart</span>
+            <span class="cart-count-value">0</span>
+          </a>
+          <button id="mobile-menu-btn" class="mobile-toggle" type="button" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <form id="mobile-search-form" class="nav-search" style="max-width:none;" role="search">
+          <label for="mobile-search-input" class="sr-only">Search products</label>
+          <input id="mobile-search-input" type="search" placeholder="Search products..." />
+          <button type="submit" aria-label="Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+        </form>
+        <div class="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-split">
+            <div class="hero-copy">
+              <span class="hero-kicker">Autumn Essentials Collection</span>
+              <h1>Thoughtful gear built for everyday carry and studio focus.</h1>
+              <p>
+                Discover minimalist wireless audio, brushed steel watches, and waxed canvas carry
+                crafted for daily durability and timeless form.
+              </p>
+              <div class="hero-cta-group">
+                <a href="#catalog" class="btn btn-primary btn-lg">Shop Collection</a>
+                <a href="orders.html" class="btn btn-outline btn-lg">Order History</a>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img
+                src="/src/assets/images/hero_velora_essentials_1796916821902.jpg"
+                alt="Velora Wireless Headphones, Stainless Steel Watch, and Waxed Canvas Carry Bag"
+                referrerPolicy="no-referrer"
+                data-fallback="true"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Featured Collection</h2>
+              <p class="section-subtitle">Browse curated objects by category, keyword, or price.</p>
+            </div>
+            <div id="results-meta" class="results-meta">Loading catalog...</div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div id="category-filters" class="category-tabs" aria-label="Filter by category"></div>
+            <div class="toolbar-controls">
+              <label for="sort-select" class="sr-only">Sort products</label>
+              <select id="sort-select" class="select-input">
+                <option value="featured">Sort: Featured</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="newest">Newest Arrivals</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="products-grid" class="product-grid"></div>
+
+          <div id="empty-products" class="empty-state hidden">
+            <h3>No matching products found</h3>
+            <p>Try clearing your search term or selecting another category.</p>
+            <button id="reset-filters-btn" type="button" class="btn btn-dark">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-band">
+        <div class="container">
+          <div class="story-grid">
+            <div class="story-item">
+              <h3>Material Integrity</h3>
+              <p>
+                Surgical-grade stainless steel, vegetable-tanned leathers, and high-fired stoneware
+                selected to age gracefully with daily use.
+              </p>
+            </div>
+            <div class="story-item">
+              <h3>Transparent Fulfillment</h3>
+              <p>
+                Complimentary standard shipping on orders over $100 with Cash on Delivery demo
+                checkout and real-time order status tracking.
+              </p>
+            </div>
+            <div class="story-item">
+              <h3>30-Day Assurance</h3>
+              <p>
+                Every item is inspected prior to dispatch and backed by a straightforward 30-day
+                return guarantee.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>Velora Store</h4>
+            <p style="font-size:0.88rem;max-width:38ch;">
+              Modern everyday lifestyle store built with HTML5, CSS3, Vanilla JavaScript, Node.js,
+              Express.js, and SQLite.
+            </p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">All Products</a></li>
+              <li><a href="cart.html">Shopping Cart</a></li>
+              <li><a href="checkout.html">Checkout</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Account</h4>
+            <ul class="footer-links">
+              <li><a href="login.html">Login</a></li>
+              <li><a href="register.html">Create Account</a></li>
+              <li><a href="orders.html">Order History</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Velora Store</span>
+          <span>Cash on Delivery Demo Checkout</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

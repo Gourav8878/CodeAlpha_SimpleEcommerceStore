@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — Velora Store</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">Velora</a>
+        <div class="nav-center">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="index.html#catalog" class="nav-link">Catalog</a>
+            <a href="orders.html" class="nav-link">Orders</a>
+          </nav>
+        </div>
+        <div class="nav-actions">
+          <div class="auth-nav auth-nav-slot desktop-only"></div>
+          <a href="cart.html" class="cart-link">
+            <span>Cart</span>
+            <span class="cart-count-value">0</span>
+          </a>
+          <button id="mobile-menu-btn" class="mobile-toggle" type="button" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main class="page-section">
+      <div class="container">
+        <div id="checkout-empty" class="empty-state hidden">
+          <h3>No items to checkout</h3>
+          <p>Add products to your cart before completing an order.</p>
+          <a href="index.html" class="btn btn-primary">Shop Now</a>
+        </div>
+
+        <div id="checkout-layout" class="two-col-layout hidden">
+          <div class="panel">
+            <h1 style="margin:0 0 0.35rem;font-size:1.5rem;">Delivery &amp; Checkout</h1>
+            <p style="color:var(--ink-subtle);margin:0 0 1.25rem;font-size:0.92rem;">
+              Enter your shipping information to complete your Cash on Delivery demo order.
+            </p>
+
+            <div id="checkout-error" class="alert alert-error hidden"></div>
+
+            <form id="checkout-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="co-name">Full Name</label>
+                  <input id="co-name" class="form-control" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="co-email">Account Email</label>
+                  <input id="co-email" class="form-control" type="email" readonly style="background:var(--surface-muted);" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="co-phone">Phone Number</label>
+                <input id="co-phone" class="form-control" type="tel" placeholder="+1 (555) 123-4567" required />
+              </div>
+
+              <div class="form-group">
+                <label for="co-address">Street Address</label>
+                <input id="co-address" class="form-control" type="text" placeholder="123 Market Street, Apt 4B" required />
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="co-city">City</label>
+                  <input id="co-city" class="form-control" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="co-state">State / Region</label>
+                  <input id="co-state" class="form-control" type="text" required />
+                </div>
+              </div>
+
+              <div class="form-group" style="max-width:220px;">
+                <label for="co-postal">Postal / ZIP Code</label>
+                <input id="co-postal" class="form-control" type="text" required />
+              </div>
+
+              <div class="payment-box">
+                <div style="display:flex;align-items:center;gap:0.6rem;font-weight:700;color:var(--accent);">
+                  <input id="co-cod" type="radio" name="payment" value="Cash on Delivery" checked />
+                  <label for="co-cod" style="cursor:pointer;">Cash on Delivery (Demo Checkout)</label>
+                </div>
+                <p style="margin:0.35rem 0 0;font-size:0.84rem;color:var(--ink-muted);">
+                  No online card payment required. Your order will be recorded in SQLite with status
+                  <strong>Pending</strong>.
+                </p>
+              </div>
+
+              <button id="place-order-btn" type="submit" class="btn btn-primary btn-lg btn-block">
+                Place Order (Cash on Delivery)
+              </button>
+            </form>
+          </div>
+
+          <aside class="panel">
+            <h2 style="margin:0 0 1rem;font-size:1.15rem;">Order Summary</h2>
+            <div id="checkout-items" style="margin-bottom:1rem;"></div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="co-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="co-shipping">$0.00</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total</span>
+              <span id="co-total">$0.00</span>
+            </div>
+          </aside>
+        </div>
+
+        <div id="order-confirmation" class="panel hidden" style="max-width:640px;margin:1rem auto;text-align:center;padding:2.5rem;">
+          <div style="font-size:0.84rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">
+            Order Confirmed
+          </div>
+          <h1 style="margin:0 0 0.5rem;">Thank you for your order!</h1>
+          <p style="color:var(--ink-muted);margin-bottom:1.5rem;">
+            Your order has been saved and is now awaiting processing.
+          </p>
+          <div style="background:var(--surface-muted);padding:1.25rem;border-radius:var(--radius-sm);text-align:left;display:grid;gap:0.65rem;margin-bottom:1.75rem;" class="tabular-nums">
+            <div><strong>Order ID:</strong> <span id="confirmed-order-id"></span></div>
+            <div><strong>Total Amount:</strong> <span id="confirmed-order-total"></span></div>
+            <div><strong>Payment Method:</strong> Cash on Delivery (Demo)</div>
+            <div><strong>Delivery Address:</strong> <span id="confirmed-order-address"></span></div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
+            <a href="orders.html" class="btn btn-primary">View Order History</a>
+            <a href="index.html" class="btn btn-outline">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>

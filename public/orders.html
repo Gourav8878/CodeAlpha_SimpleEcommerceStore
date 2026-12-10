@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order History — Velora Store</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">Velora</a>
+        <div class="nav-center">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="index.html#catalog" class="nav-link">Catalog</a>
+            <a href="orders.html" class="nav-link">Orders</a>
+          </nav>
+          <form id="nav-search-form" class="nav-search" role="search">
+            <label for="nav-search-input" class="sr-only">Search products</label>
+            <input id="nav-search-input" type="search" placeholder="Search products..." />
+            <button type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <div class="nav-actions">
+          <div class="auth-nav auth-nav-slot desktop-only"></div>
+          <a href="cart.html" class="cart-link">
+            <span>Cart</span>
+            <span class="cart-count-value">0</span>
+          </a>
+          <button id="mobile-menu-btn" class="mobile-toggle" type="button" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1>Order History</h1>
+            <p class="section-subtitle">Track your placed orders and delivery statuses.</p>
+          </div>
+          <a href="index.html" class="btn btn-outline btn-sm">Back to Store</a>
+        </div>
+
+        <div id="orders-loading" class="panel" style="text-align:center;padding:3rem;">
+          Loading your orders...
+        </div>
+
+        <div id="orders-error" class="alert alert-error hidden"></div>
+
+        <div id="orders-empty" class="empty-state hidden">
+          <h3>You haven't placed any orders yet</h3>
+          <p>Browse our catalog and place your first order using Cash on Delivery demo checkout.</p>
+          <a href="index.html" class="btn btn-primary">Explore Store</a>
+        </div>
+
+        <div id="orders-list" class="hidden"></div>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ordersPage.js"></script>
+  </body>
+</html>

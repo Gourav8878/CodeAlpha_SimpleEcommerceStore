@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Velora Store</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">Velora</a>
+        <div class="nav-center">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="index.html#catalog" class="nav-link">Catalog</a>
+          </nav>
+        </div>
+        <div class="nav-actions">
+          <a href="register.html" class="btn btn-dark btn-sm">Create Account</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-wrapper">
+      <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="subtitle">Sign in to manage your orders and checkout faster.</p>
+
+        <div id="login-error" class="alert alert-error hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" class="form-control" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input id="login-password" class="form-control" type="password" autocomplete="current-password" required />
+              <button id="toggle-password" type="button" class="password-toggle">Show</button>
+            </div>
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-lg btn-block">
+            Sign In
+          </button>
+        </form>
+
+        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);text-align:center;">
+          <button id="fill-demo-btn" type="button" class="btn btn-outline btn-sm btn-block" style="margin-bottom:0.85rem;">
+            Fill Demo Customer Credentials
+          </button>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-subtle);">
+            Don't have an account? <a href="register.html" style="color:var(--accent);font-weight:600;">Create one</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/loginPage.js"></script>
+  </body>
+</html>
